@@ -40,9 +40,11 @@ app.get('/health', (req, res) => {
 // Import routes
 const cabaiRoutes = require('./routes/cabai.routes');
 const sensorRoutes = require('./routes/sensor.routes');
+const authRoutes = require('./routes/auth.routes');
 
 app.use('/api/cabai', cabaiRoutes);
 app.use('/api/sensor', sensorRoutes);
+app.use('/api/auth', authRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {
