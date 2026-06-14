@@ -71,6 +71,10 @@ const connectMQTT = () => {
         try {
           console.log('💾 Attempting to save to MongoDB...');
           
+          // Buat timestamp WIB (UTC+7)
+          const now = new Date();
+          const wibTimestamp = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+          
           const newSensorData = new SensorData({
             device: data.device || 'esp32_cabai_01',
             suhu: data.suhu || 0,
@@ -79,7 +83,9 @@ const connectMQTT = () => {
             mode: data.mode || 'MANUAL',
             heater: data.heater || false,
             fan: data.fan || false,
-            setpoint: data.setpoint || null
+            setpoint: data.setpoint || null,
+            createdAt: wibTimestamp,
+            updatedAt: wibTimestamp
           });
           
           console.log('📝 Document to save:', {

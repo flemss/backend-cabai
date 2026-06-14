@@ -190,14 +190,20 @@ exports.controlRelay = async (req, res) => {
     
     // Simpan history kontrol ke database
     try {
+      // Buat timestamp WIB (UTC+7)
+      const now = new Date();
+      const wibTimestamp = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+      
       const historyData = new ControlHistory({
         mode: controlData.mode,
         heater: heater !== undefined ? heater : null,
         fan: fan !== undefined ? fan : null,
         fanExhaust: fanExhaust !== undefined ? fanExhaust : (exhaust !== undefined ? exhaust : null),
         setpoint: controlData.setpoint,
-        timestamp: new Date(),
-        source: 'api'
+        timestamp: wibTimestamp,
+        source: 'api',
+        createdAt: wibTimestamp,
+        updatedAt: wibTimestamp
       });
       await historyData.save();
       console.log('✓ History kontrol disimpan ke database');
@@ -244,11 +250,17 @@ exports.setSetpoint = async (req, res) => {
     
     // Simpan history kontrol ke database
     try {
+      // Buat timestamp WIB (UTC+7)
+      const now = new Date();
+      const wibTimestamp = new Date(now.getTime() + (7 * 60 * 60 * 1000));
+      
       const historyData = new ControlHistory({
         mode: 'AUTO',
         setpoint: setpoint,
-        timestamp: new Date(),
-        source: 'api'
+        timestamp: wibTimestamp,
+        source: 'api',
+        createdAt: wibTimestamp,
+        updatedAt: wibTimestamp
       });
       await historyData.save();
       console.log('✓ History setpoint disimpan ke database');
