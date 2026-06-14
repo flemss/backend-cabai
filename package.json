@@ -11,7 +11,9 @@
     "dev": "nodemon server.js",
     "check-ip": "node check-network.js",
     "test-mongodb": "node test-mongodb.js",
-    "monitor-mqtt": "node monitor-mqtt.js"
+    "monitor-mqtt": "node monitor-mqtt.js",
+    "verify": "node verify-system.js",
+    "test-flow": "node test-full-flow.js"
   },
   "keywords": ["express", "api", "backend", "mqtt", "iot"],
   "author": "",

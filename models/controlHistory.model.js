@@ -14,6 +14,10 @@ const controlHistorySchema = new mongoose.Schema({
     type: Boolean,
     default: null
   },
+  fanExhaust: {
+    type: Boolean,
+    default: null
+  },
   setpoint: {
     type: Number,
     min: 0,
@@ -25,7 +29,7 @@ const controlHistorySchema = new mongoose.Schema({
   },
   source: {
     type: String,
-    enum: ['api', 'mqttx'],
+    enum: ['api', 'mqtt'],
     default: 'api'
   }
 }, {

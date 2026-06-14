@@ -162,7 +162,7 @@ exports.sendCommand = async (req, res) => {
 // Kontrol relay (heater & kipas)
 exports.controlRelay = async (req, res) => {
   try {
-    const { heater, fan, mode, setpoint } = req.body;
+    const { heater, fan, fanExhaust, exhaust, mode, setpoint } = req.body;
     
     // Format sesuai dengan ESP32
     const controlData = {
@@ -173,6 +173,14 @@ exports.controlRelay = async (req, res) => {
     // Tambahkan heater hanya jika mode MANUAL
     if (mode === 'MANUAL' && heater !== undefined) {
       controlData.heater = heater;
+    }
+    
+    // Tambahkan fanExhaust (bisa dikontrol di mode apapun)
+    if (fanExhaust !== undefined) {
+      controlData.fanExhaust = fanExhaust;
+    } else if (exhaust !== undefined) {
+      // Alternatif key 'exhaust'
+      controlData.fanExhaust = exhaust;
     }
     
     // Kirim ke ESP32 via MQTT topic cabai/control
@@ -186,6 +194,7 @@ exports.controlRelay = async (req, res) => {
         mode: controlData.mode,
         heater: heater !== undefined ? heater : null,
         fan: fan !== undefined ? fan : null,
+        fanExhaust: fanExhaust !== undefined ? fanExhaust : (exhaust !== undefined ? exhaust : null),
         setpoint: controlData.setpoint,
         timestamp: new Date(),
         source: 'api'
