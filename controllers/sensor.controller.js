@@ -174,8 +174,8 @@ exports.controlRelay = async (req, res) => {
       controlData.setpoint = parseFloat(setpoint);
     }
     
-    // Tambahkan heater hanya jika mode MANUAL
-    if (mode === 'MANUAL' && heater !== undefined) {
+    // Untuk mode MANUAL atau command explicit dengan heater
+    if (heater !== undefined) {
       controlData.heater = heater;
     }
     
