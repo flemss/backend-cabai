@@ -83,6 +83,7 @@ const connectMQTT = () => {
             mode: data.mode || 'MANUAL',
             heater: data.heater || false,
             fan: data.fan || false,
+            fanExhaust: data.fanExhaust || false,
             setpoint: data.setpoint || null,
             createdAt: wibTimestamp,
             updatedAt: wibTimestamp
@@ -94,6 +95,7 @@ const connectMQTT = () => {
             mode: newSensorData.mode,
             heater: newSensorData.heater,
             fan: newSensorData.fan,
+            fanExhaust: newSensorData.fanExhaust,
             setpoint: newSensorData.setpoint,
             status: newSensorData.status
           });
@@ -106,6 +108,7 @@ const connectMQTT = () => {
             mode: savedData.mode,
             heater: savedData.heater,
             fan: savedData.fan,
+            fanExhaust: savedData.fanExhaust,
             status: savedData.status,
             createdAt: savedData.createdAt
           });

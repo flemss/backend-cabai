@@ -24,6 +24,10 @@ const sensorDataSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  fanExhaust: {
+    type: Boolean,
+    default: false
+  },
   setpoint: {
     type: Number,
     default: null
