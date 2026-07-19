@@ -73,10 +73,12 @@ app.get('/health', (req, res) => {
 const cabaiRoutes = require('./routes/cabai.routes');
 const sensorRoutes = require('./routes/sensor.routes');
 const authRoutes = require('./routes/auth.routes');
+const pidRoutes = require('./routes/pid.routes');
 
 app.use('/api/cabai', cabaiRoutes);
 app.use('/api/sensor', sensorRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/pid', pidRoutes);
 
 // Error handling middleware
 app.use((err, req, res, next) => {

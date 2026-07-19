@@ -184,4 +184,8 @@ const publishMessage = (topic, message) => {
   }
 };
 
-module.exports = { connectMQTT, publishMessage };
+const getMqttClient = () => {
+  return mqttClient;
+};
+
+module.exports = { connectMQTT, publishMessage, getMqttClient };
