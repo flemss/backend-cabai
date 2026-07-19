@@ -167,8 +167,12 @@ exports.controlRelay = async (req, res) => {
     // Format sesuai dengan ESP32
     const controlData = {
       mode: mode || 'MANUAL', // AUTO atau MANUAL
-      setpoint: setpoint || 50.0 // suhu target untuk mode AUTO
     };
+    
+    // Tambahkan setpoint hanya jika ada (jangan default ke 50!)
+    if (setpoint !== undefined && setpoint !== null) {
+      controlData.setpoint = parseFloat(setpoint);
+    }
     
     // Tambahkan heater hanya jika mode MANUAL
     if (mode === 'MANUAL' && heater !== undefined) {
