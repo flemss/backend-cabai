@@ -32,6 +32,27 @@ const sensorDataSchema = new mongoose.Schema({
     type: Number,
     default: null
   },
+  // PID data
+  pid_error: {
+    type: Number,
+    default: null
+  },
+  pid_p: {
+    type: Number,
+    default: null
+  },
+  pid_i: {
+    type: Number,
+    default: null
+  },
+  pid_d: {
+    type: Number,
+    default: null
+  },
+  pid_output: {
+    type: Number,
+    default: null
+  },
   status: {
     type: String,
     default: 'ok'

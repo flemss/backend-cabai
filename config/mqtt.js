@@ -85,6 +85,12 @@ const connectMQTT = () => {
             fan: data.fan || false,
             fanExhaust: data.fanExhaust || false,
             setpoint: data.setpoint || null,
+            // PID data
+            pid_error: data.pid_error !== undefined ? data.pid_error : null,
+            pid_p: data.pid_p !== undefined ? data.pid_p : null,
+            pid_i: data.pid_i !== undefined ? data.pid_i : null,
+            pid_d: data.pid_d !== undefined ? data.pid_d : null,
+            pid_output: data.pid_output !== undefined ? data.pid_output : null,
             createdAt: wibTimestamp,
             updatedAt: wibTimestamp
           });
